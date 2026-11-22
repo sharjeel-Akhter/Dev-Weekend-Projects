@@ -144,7 +144,7 @@ select * from prescription_item;
 
 -- Queries Practice Joins ETC
 
--- Display each patient's name along with their appointment ID and appointment date.
+-- 1- Display each patient's name along with their appointment ID and appointment date.
 
 select p.patient_name,
         a.Appoint_ID,
@@ -166,3 +166,88 @@ join appointment a
 on p.patient_id = a.PATIENT_ID
 where a.STATUS = 'Scheduled';   -- status could be cancelled, completed
 
+-- 2- Display doctor names alongside their appointment IDs and appointment dates.
+
+select d.doctor_name,
+        -- a.Appoint_ID,
+        -- a.Appointment_Date
+        count(*) as Total_Appointments
+from doctor d
+join appointment a
+on d.Doctor_id = a.Doctor_id
+group by d.DOCTOR_NAME;
+
+-- 3- Display patient names, doctor names and appointment dates for all appointments.
+
+select p.patient_name,
+        d.doctor_name,
+        a.Appointment_Date
+from PATIENT p
+join APPOINTMENT a
+ on p.PATIENT_ID = a.PATIENT_ID
+join DOCTOR d
+ on d.DOCTOR_ID = a.DOCTOR_ID;
+
+SELECT 'APPOINTMENT', COUNT(*) FROM APPOINTMENT;
+
+-- 4- Display patient names, appointment dates and appointment statuses for patients whose appointments are cancelled due to docotor unvailable;
+
+select p.patient_name,
+        d.doctor_name,
+        a.Appointment_Date,
+        a.STATUS,
+        a.REMARKS
+from PATIENT p
+join APPOINTMENT a
+ on p.PATIENT_ID = a.PATIENT_ID
+join DOCTOR d
+ on d.DOCTOR_ID = a.DOCTOR_ID
+where a.REMARKS = 'Doctor unavailable';
+
+
+-- 5- Display patient name, diagnosis and findings from their medical reports.
+
+select p.patient_name,
+        m.diagnosis,
+        m.findings
+from PATIENT p 
+join APPOINTMENT a
+ on p.PATIENT_ID = a.PATIENT_ID
+join MEDICAL_REPORT m
+ on m.APPOINT_ID = a.APPOINT_ID;
+
+-- 5- Display doctor name, specialization, diagnosis and report date.
+
+select d.doctor_name,
+       d.specialization,
+       a.appoint_id,
+       m.diagnosis,
+       m.Report_Date
+from doctor d 
+join APPOINTMENT a 
+ on d.DOCTOR_ID = a.DOCTOR_ID
+join MEDICAL_REPORT m 
+ on m.APPOINT_ID = a.APPOINT_ID;
+
+-- 6- Display patient name, doctor name, diagnosis and prescribed medicine name.
+
+select p.patient_name,
+       d.doctor_name,
+       a.appointment_date,
+       m.diagnosis,
+       med.MEDICINE_NAME
+from PATIENT p
+join APPOINTMENT a 
+ on p.PATIENT_ID = a.PATIENT_ID
+join DOCTOR d 
+ on d.DOCTOR_ID = a.DOCTOR_ID
+join MEDICAL_REPORT m
+ on m.APPOINT_ID = a.APPOINT_ID
+join PRESCRIPTION_ITEM pr
+ on pr.REPORT_ID = m.REPORT_ID
+join MEDICINE med 
+ on med.MEDICINE_ID = pr.MEDICINE_ID;
+
+
+
+ 
