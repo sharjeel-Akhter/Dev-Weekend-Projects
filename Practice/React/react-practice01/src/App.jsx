@@ -1,55 +1,39 @@
-import { Route } from "react-router";
-import "./App.css";
-import Timer from "./components/Timer";
-// import FunctionalClassComp from "./components/FunctionalClassComp";
-// import Greetings from "./components/Greetings";
-// import UserCard from "./components/UserCard";
-// import Input from "./components/Input";
-// import Update from "./components/use-effect";
-// import Timer from "./components/use-ref";
-// import Header from "./components/Header";
-// import CustomCounter from "./components/CustomCounter";
 
+const Card1 = () => {
+  return (
+    <div className="w-64 p-4 border-2 bg-black border-blue-800 text-amber-50 box-border">
+      <div className="w-full border border-amber-50">sharjeel</div>
 
+    </div>
+  )
+}
+const Card2 = () => {
+  return (
+    <div className="w-64 p-4 border-2 bg-red-700 border-amber-600 text-black box-content">
+      <div className="w-full border border-amber-50">sharjeel</div>
+    </div>
+const Card2 = () => {
+  return (
+    <div className="w-64 p-4 border-2 bg-red-700 border-amber-600 text-black box-content">
+      <div className="w-full border border-amber-50">sharjeel</div>
+    </div>
+const Card2 = () => {
+  return (
+    <div className="w-64 p-4 border-2 bg-red-700 border-amber-600 text-black box-content">
+      <div className="w-full border border-amber-50">sharjeel</div>
+    </div>
+  )
+}
 
 
 function App() {
-  const username = "sharjeel";
- 
+
   return (
-    <>
-    <Timer/>
-    {/* <h2>Home Page</h2>
-    <a href="/contact">Contact</a>
-    <a href="/about">About</a> */}
-    {/* <CustomCounter/> */}
-    {/* <Header/> */}
-    {/* <Timer/> */}
-    {/* <Update /> */}
-    {/* <h2>Hello {username}</h2>
-    <FunctionalClassComp /> */}
-    {/* <Greetings name={"Sharjeel"} age={20}/> */}
+    <div className="flex gap-4 mt-4">
 
-
-    {/* //UserCard Component */}
-
-    {/* <UserCard
-    name="John Doe" 
-    avatar="https://i.pravatar.cc/150?img=3" 
-    email="JohnDoe@gamil.com"/> 
-
-    <UserCard
-    name="John Doe" 
-    avatar="https://i.pravatar.cc/150?img=33" 
-    email="JohnDoe@gamil.com"/> 
-
-    <UserCard
-    name="John Doe" 
-    avatar="https://i.pravatar.cc/150?img=01" 
-    email="JohnDoe@gamil.com"/>   */}
-
-      {/* <Input/> */}
-    </>
+      <Card1 />
+      <Card2 />
+    </div>
   )
 }
 
