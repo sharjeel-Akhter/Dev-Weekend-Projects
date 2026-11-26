@@ -5,7 +5,8 @@ const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 
 exports.registerUser = asyncHandler(async (req, res, next) => {
-    const user = await User.create(req.body)
+    const {name, email, password} = req.body
+    const user = await User.create({name, email, password});
     if (!user) {
         const err = new AppError("Error While Creating User", 400)
         console.log(err)

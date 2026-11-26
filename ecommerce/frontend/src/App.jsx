@@ -13,7 +13,7 @@ function App() {
       <main className="flex-1 flex flex-col">
         <Outlet/>
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </div>
 
   )
