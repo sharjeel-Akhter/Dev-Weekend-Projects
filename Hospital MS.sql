@@ -249,5 +249,12 @@ join MEDICINE med
  on med.MEDICINE_ID = pr.MEDICINE_ID;
 
 
+select * from APPOINTMENT;
 
- 
+
+-- Count completed appointments for each doctor.
+
+select Doctor_id, count(*)
+from APPOINTMENT
+where status = 'Cancelled'
+group by DOCTOR_ID;
